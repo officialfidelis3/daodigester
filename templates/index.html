@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}DAO Governance Explorer - Home{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <div class="mb-5">
+                <i data-feather="users" class="display-1 text-primary mb-3"></i>
+                <h1 class="display-4 fw-bold mb-3">DAO Governance Explorer</h1>
+                <p class="lead text-muted">
+                    Discover and understand DAO governance proposals with AI-powered summaries. 
+                    Enter a DAO name to explore their latest governance proposals from Snapshot.org.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow">
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('proposals') }}" id="daoForm">
+                        <div class="mb-3">
+                            <label for="dao_name" class="form-label fw-semibold">
+                                <i data-feather="search" class="me-2"></i>
+                                DAO Name
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control form-control-lg" 
+                                id="dao_name" 
+                                name="dao_name" 
+                                placeholder="e.g., ens.eth, gitcoindao.eth, balancer.eth..."
+                                required
+                                autocomplete="off"
+                            >
+                            <div class="form-text">
+                                Enter the DAO's Snapshot space ID (often ends with .eth)
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                <i data-feather="arrow-right" class="me-2"></i>
+                                Explore Proposals
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular DAOs Section -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h3 class="h5 fw-semibold">Popular DAOs</h3>
+                <p class="text-muted">Click on any DAO to explore their proposals</p>
+            </div>
+            
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="ens.eth">
+                    ENS
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="gitcoindao.eth">
+                    Gitcoin
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="balancer.eth">
+                    Balancer
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="arbitrumfoundation.eth">
+                    Arbitrum
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="aave.eth">
+                    Aave
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="uniswapgovernance.eth">
+                    Uniswap
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="makerdao.eth">
+                    MakerDAO
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm dao-suggestion" data-dao="sushigov.eth">
+                    SushiSwap
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5 pt-5">
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i data-feather="globe" class="display-6 text-primary"></i>
+            </div>
+            <h5 class="fw-semibold">Real-time Data</h5>
+            <p class="text-muted">
+                Fetches the latest proposals directly from Snapshot.org's API
+            </p>
+        </div>
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i data-feather="cpu" class="display-6 text-primary"></i>
+            </div>
+            <h5 class="fw-semibold">AI Summaries</h5>
+            <p class="text-muted">
+                Get plain-English summaries of complex governance proposals
+            </p>
+        </div>
+        <div class="col-md-4 text-center mb-4">
+            <div class="mb-3">
+                <i data-feather="code" class="display-6 text-primary"></i>
+            </div>
+            <h5 class="fw-semibold">JSON API</h5>
+            <p class="text-muted">
+                Access proposal data programmatically via our REST API
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Handle DAO suggestion clicks
+    document.querySelectorAll('.dao-suggestion').forEach(button => {
+        button.addEventListener('click', function() {
+            const daoName = this.getAttribute('data-dao');
+            document.getElementById('dao_name').value = daoName;
+        });
+    });
+
+    // Handle form submission with loading state
+    document.getElementById('daoForm').addEventListener('submit', function() {
+        const submitBtn = document.getElementById('submitBtn');
+        const originalHTML = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Loading...';
+        submitBtn.disabled = true;
+        
+        // Re-enable button after a timeout in case of errors
+        setTimeout(() => {
+            submitBtn.innerHTML = originalHTML;
+            submitBtn.disabled = false;
+        }, 30000);
+    });
+</script>
+{% endblock %}

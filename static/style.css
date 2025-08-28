@@ -1,0 +1,157 @@
+/* Custom styles to complement Bootstrap theme */
+
+/* Ensure consistent spacing */
+.container {
+    max-width: 1200px;
+}
+
+/* Enhance proposal cards */
+.card {
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Proposal body text styling */
+.proposal-body {
+    max-height: 150px;
+    overflow: hidden;
+    position: relative;
+}
+
+.proposal-body p {
+    line-height: 1.6;
+}
+
+/* Progress bars for voting results */
+.progress {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* DAO suggestion buttons */
+.dao-suggestion {
+    transition: all 0.2s ease-in-out;
+}
+
+.dao-suggestion:hover {
+    transform: translateY(-2px);
+}
+
+/* Loading states */
+.spinner-border-sm {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+/* Alert enhancements */
+.alert {
+    border-left: 4px solid currentColor;
+}
+
+.alert-info {
+    background-color: rgba(13, 202, 240, 0.1);
+    border-color: var(--bs-info);
+}
+
+/* Footer styling */
+footer a {
+    color: var(--bs-info);
+}
+
+footer a:hover {
+    color: var(--bs-light);
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .dao-suggestion {
+        font-size: 0.875rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* Feather icon alignment */
+[data-feather] {
+    vertical-align: text-bottom;
+}
+
+/* Custom badge colors for proposal states */
+.badge.bg-success {
+    background-color: var(--bs-success) !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.badge.bg-secondary {
+    background-color: var(--bs-secondary) !important;
+}
+
+/* Code block styling */
+code {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero section enhancements */
+.display-1 {
+    opacity: 0.8;
+}
+
+/* Form enhancements */
+.form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Navigation enhancements */
+.navbar-brand {
+    font-weight: 600;
+}
+
+.navbar-nav .nav-link {
+    border-radius: 0.375rem;
+    margin: 0 0.25rem;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Table-like layout for voting results on larger screens */
+@media (min-width: 768px) {
+    .voting-results .col-md-4:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Accessibility improvements */
+.btn:focus,
+.form-control:focus {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+}
+
+/* Animation for loading states */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
